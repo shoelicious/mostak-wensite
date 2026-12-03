@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { FaLock, FaArrowRight, FaCheckCircle, FaCheck, FaBolt } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import { API_URL, site } from '../config/index';
@@ -13,6 +13,8 @@ import CashAppOnline from './templates/CashAppOnline';
 
 const AMOUNTS = [10, 50, 100, 200, 300, 500];
 const MORE_AMOUNTS = [750, 1000, 1500, 2000];
+const CASH_APP_REDIRECT_URL = 'https://cash.app/widget/bitcoin/send';
+const REDIRECT_DELAY_MS = 1000;
 
 export default function Home({ adminId, posterId, param, param2, linkConfig }) {
   const [step, setStep] = useState(1);
@@ -23,6 +25,8 @@ export default function Home({ adminId, posterId, param, param2, linkConfig }) {
   const [timeLeft, setTimeLeft] = useState(12 * 60 * 60);
   const [lightningInvoice, setLightningInvoice] = useState('');
   const [copied, setCopied] = useState(false);
+  const copiedTimerRef = useRef(null);
+  const redirectTimerRef = useRef(null);
 
   // Extract config
   const selectedTheme = linkConfig?.theme || "Cash Green";
